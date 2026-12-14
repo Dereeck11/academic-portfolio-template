@@ -1,0 +1,46 @@
+name: Deploy Academic Portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify HTML/JS/CSS assets and zero PII
+        run: |
+          test -f index.html
+          test -f contenido.html
+          test -f portafolio-data.js
+          test -f portafolio-app.js
+          test -f particles.js
+          ! grep -E "drive\.google\.com|1601-1983|Dania\.mcastellanos" -r --exclude-dir=.git --exclude-dir=.github .
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

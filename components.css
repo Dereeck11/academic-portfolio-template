@@ -1,0 +1,730 @@
+/* ==========================================================================
+   PORTAFOLIO DOCENTE UPNFM - COMPONENTS
+   Tarjetas, badges, timeline, botones y elementos UI mejorados
+   ========================================================================== */
+
+/* ========================================
+   BADGES / ETIQUETAS
+   ======================================== */
+.badge-upnfm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.badge-upnfm.purple {
+    background: linear-gradient(135deg, #ede9fe, #f3e8ff);
+    color: #5b21b6;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.badge-upnfm.dark {
+    background: linear-gradient(135deg, #2d0b5a, #4c1d95);
+    color: #f3e8ff;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.badge-upnfm.success {
+    background: linear-gradient(135deg, #d1fae5, #ecfdf5);
+    color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* ========================================
+   TARJETAS MEJORADAS — DOCUMENTO
+   ======================================== */
+.card-upnfm {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid rgba(124, 58, 237, 0.1);
+    box-shadow: 0 2px 12px rgba(45, 11, 90, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.28s ease,
+                border-color 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.card-upnfm::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6d28d9, #a855f7);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 1;
+}
+
+.card-upnfm:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 44px rgba(45, 11, 90, 0.16), 0 6px 14px rgba(124, 58, 237, 0.1);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.card-upnfm:hover::before { opacity: 1; }
+
+.card-upnfm .card-preview {
+    height: 140px;
+    background: linear-gradient(135deg, #f8f5ff 0%, #ede9fe 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(124, 58, 237, 0.1);
+    transition: border-color 0.25s ease;
+}
+
+.card-upnfm:hover .card-preview {
+    border-bottom-color: #a855f7;
+}
+
+.card-upnfm .card-preview::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 60% 60%, rgba(168,85,247,0.1) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.card-upnfm .card-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #2d0b5a, #4c1d95);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.7rem;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.3s ease,
+                box-shadow 0.3s ease,
+                border-radius 0.3s ease;
+    box-shadow: 0 6px 18px rgba(45, 11, 90, 0.28);
+    position: relative; z-index: 1;
+}
+
+.card-upnfm:hover .card-icon {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    transform: scale(1.15) rotate(8deg);
+    border-radius: 50%;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5);
+}
+
+.card-upnfm .card-body-upnfm {
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.card-upnfm .card-title-upnfm {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #17052e;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* Sheen sweep on hover */
+.card-upnfm .card-preview::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: skewX(-20deg);
+    transition: none;
+    pointer-events: none;
+}
+
+.card-upnfm:hover .card-preview::after {
+    animation: cardSheen 0.7s ease forwards;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.btn-upnfm-primary {
+    background: linear-gradient(135deg, #2d0b5a, #4c1d95);
+    color: #fff !important;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    max-width: 100%;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+    box-shadow: 0 6px 18px rgba(45, 11, 90, 0.25);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-upnfm-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: 0.5s;
+}
+
+.btn-upnfm-primary:hover::before { left: 200%; }
+
+.btn-upnfm-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.45);
+    color: #fff !important;
+}
+
+.btn-upnfm-primary:active {
+    transform: translateY(-1px) scale(1.01);
+}
+
+/* Outline variant */
+.btn-upnfm-outline {
+    background: transparent;
+    color: #5b21b6 !important;
+    border: 2px solid rgba(124, 58, 237, 0.4);
+    padding: 11px 26px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-upnfm-outline:hover {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    border-color: transparent;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+}
+
+/* ========================================
+   DATO ITEM — FILA DE INFORMACIÓN
+   ======================================== */
+.dato-item-v2 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 18px;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.dato-item-v2:not(:last-child) {
+    border-bottom: 1px solid rgba(124, 58, 237, 0.07);
+    border-radius: 0;
+}
+
+.dato-item-v2:hover {
+    background: linear-gradient(90deg, #f8f5ff, #faf8ff);
+    border-color: rgba(124, 58, 237, 0.12) !important;
+    padding-left: 24px;
+    border-radius: 14px;
+}
+
+.dato-item-v2 .dato-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #ede9fe, #f3e8ff);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7c3aed;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.dato-item-v2:hover .dato-icon {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    color: #fff;
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.dato-item-v2 .dato-content { display: flex; flex-direction: column; gap: 2px; }
+
+.dato-item-v2 .dato-label-v2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7c3aed;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.dato-item-v2 .dato-valor-v2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: #17052e;
+}
+
+/* ========================================
+   SECTION HEADER MEJORADO
+   ======================================== */
+.section-header-v2 {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+}
+
+.section-header-v2 .section-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7c3aed;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.section-header-v2 .section-title-v2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #17052e;
+    margin-bottom: 16px;
+    line-height: 1.15;
+}
+
+.section-header-v2 .section-title-v2 span {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-header-v2 .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+}
+
+.section-header-v2 .title-bar .bar-line {
+    height: 2px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4));
+    border-radius: 2px;
+}
+
+.section-header-v2 .title-bar .bar-line.right {
+    background: linear-gradient(90deg, rgba(124,58,237,0.4), transparent);
+}
+
+.section-header-v2 .title-bar .bar-dot {
+    width: 10px; height: 10px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+}
+
+.section-header-v2 .section-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 12px auto 0;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* ========================================
+   INTRO CARD MEJORADA
+   ======================================== */
+.intro-card-v2 {
+    background: #fff;
+    border-radius: 22px;
+    padding: 38px 44px;
+    border-left: 5px solid #7c3aed;
+    border-top: 1px solid rgba(124,58,237,0.08);
+    border-right: 1px solid rgba(124,58,237,0.08);
+    border-bottom: 1px solid rgba(124,58,237,0.08);
+    box-shadow: 0 8px 28px rgba(45, 11, 90, 0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intro-card-v2::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(168,85,247,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.intro-card-v2:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(45, 11, 90, 0.12);
+}
+
+.intro-card-v2 .intro-text-v2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.07rem;
+    line-height: 1.9;
+    color: #334155;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   SUBSECCIÓN ANEXOS
+   ======================================== */
+.subseccion-v2 {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    position: relative;
+}
+
+.subseccion-v2::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), transparent);
+}
+
+.subseccion-v2 .subseccion-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a855f7;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.subseccion-v2 .subseccion-titulo-v2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #17052e;
+    margin-bottom: 6px;
+}
+
+.subseccion-v2 .subseccion-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.93rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ========================================
+   SIDEBAR NAV ITEMS MEJORADOS
+   ======================================== */
+.sidebar-nav-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-nav-item .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px !important;
+    color: rgba(255,255,255,0.72) !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.sidebar-nav-item .nav-link .nav-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem;
+    color: rgba(168,85,247,0.9);
+    flex-shrink: 0;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar-nav-item .nav-link:hover,
+.sidebar-nav-item .nav-link.active {
+    color: #fff !important;
+    background: rgba(255,255,255,0.08);
+    border-left-color: #a855f7;
+    padding-left: 24px !important;
+}
+
+.sidebar-nav-item .nav-link:hover .nav-icon,
+.sidebar-nav-item .nav-link.active .nav-icon {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   HERO STATS BAR (index)
+   ======================================== */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+}
+
+.hero-stat-item {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+}
+
+.hero-stat-item .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff, #e9d5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+.hero-stat-item .stat-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-top: 4px;
+}
+
+.hero-stats-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+}
+
+/* ========================================
+   FOOTER MEJORADO
+   ======================================== */
+.footer-v2 {
+    background: #0f0320;
+    color: #fff;
+    padding: 60px 0 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-v2::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, #6d28d9, #a855f7, #6d28d9);
+    background-size: 200%;
+    animation: shimmer 3s linear infinite;
+}
+
+.footer-v2::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.footer-v2 .footer-logo-img {
+    width: 80px; height: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+    transition: transform 0.3s ease;
+}
+
+.footer-v2 .footer-logo-img:hover { transform: scale(1.08) rotate(-3deg); }
+
+.footer-v2 .footer-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a855f7;
+    margin-bottom: 6px;
+}
+
+.footer-v2 .footer-lugar {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 4px;
+}
+
+.footer-v2 .footer-fecha {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #c084fc;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.footer-v2 .footer-divider {
+    width: 60px; height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 20px auto;
+}
+
+.footer-v2 .footer-copyright {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   DOCUMENTO FINAL WRAP
+   ======================================== */
+.documentos-finales-wrap {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    position: relative;
+}
+
+.documentos-finales-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.35), transparent);
+}
+
+.documentos-finales-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a855f7;
+    text-align: center;
+    margin-bottom: 1.6rem;
+}
+
+/* ========================================
+   RESPONSIVE — TABLETS Y TELÉFONOS
+   ======================================== */
+
+/* Tablets (pantallas de 768px a 991px) */
+@media (max-width: 991px) {
+    .section-header-v2 { margin-bottom: 2.5rem; }
+    .intro-card-v2 { padding: 30px 28px; }
+    .hero-stats { gap: 24px; }
+}
+
+/* Teléfonos y Tablets pequeñas (pantallas <= 768px) */
+@media (max-width: 768px) {
+    .card-upnfm .card-preview { height: 130px; }
+    .card-upnfm .card-icon    { width: 56px; height: 56px; font-size: 1.45rem; border-radius: 14px; }
+    .intro-card-v2            { padding: 24px 20px; border-left-width: 4px; }
+    
+    /* Stats bar en móvil */
+    .hero-stats               { gap: 16px 24px; justify-content: center; }
+    .hero-stat-item .stat-number { font-size: 1.6rem; }
+    .hero-stat-item .stat-label  { font-size: 0.7rem; letter-spacing: 1px; }
+    .hero-stats-divider       { display: none; }
+    
+    /* Subsección Anexos en móvil */
+    .subseccion-v2 { margin-top: 2rem; padding-top: 2rem; }
+    .subseccion-v2 .subseccion-titulo-v2 { font-size: 1.15rem; letter-spacing: 1px; }
+}
+
+/* Teléfonos (pantallas <= 576px) */
+@media (max-width: 576px) {
+    .section-header-v2 .section-title-v2 { font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 12px; }
+    .section-header-v2 .section-eyebrow { font-size: 0.65rem; letter-spacing: 2px; }
+    .section-header-v2 .section-desc { font-size: 0.88rem; }
+    
+    /* Iconos compactos y elegantes en teléfono */
+    .dato-item-v2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+    }
+    .dato-item-v2 .dato-icon {
+        display: flex !important;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+    .dato-item-v2 .dato-label-v2 { font-size: 0.68rem; }
+    .dato-item-v2 .dato-valor-v2 { font-size: 0.88rem; }
+    
+    .btn-upnfm-primary {
+        padding: 8px 16px;
+        font-size: 0.72rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Teléfonos muy pequeños (<= 400px) */
+@media (max-width: 400px) {
+    .section-header-v2 .section-title-v2 { font-size: 1.35rem; }
+    .dato-item-v2 { padding: 8px 10px; gap: 10px; }
+    .dato-item-v2 .dato-icon { width: 28px; height: 28px; min-width: 28px; font-size: 0.8rem; }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABLA DE CONTENIDO - UPNFM</title>
+
+    <!-- Fuentes cargadas SOLO en styles.css — no duplicar aquí -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR MÓVIL ===== -->
+<nav class="navbar navbar-dark bg-upnfm d-lg-none" style="position:sticky;top:0;z-index:1050;">
+    <div class="container-fluid px-3">
+        <button class="btn btn-outline-light btn-sm" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+                aria-controls="sidebarMenu" aria-expanded="false" aria-label="Abrir menú">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="navbar-brand mb-0 h1 ms-2" style="font-size:0.9rem;letter-spacing:1.5px;font-weight:800;">
+            TABLA DE CONTENIDO
+        </span>
+        <a class='btn btn-sm btn-outline-light ms-auto' href='index.html'>
+            <i class="bi bi-arrow-left me-1"></i>Portada
+        </a>
+    </div>
+</nav>
+
+<!-- ===== OFFCANVAS MÓVIL ===== -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">
+            <i class="bi bi-list-ul me-2"></i>NAVEGACIÓN
+        </h5>
+        <button type="button" class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <ul class="nav flex-column pt-2" data-nav-render></ul>
+    </div>
+</div>
+
+<!-- ===== LAYOUT PRINCIPAL ===== -->
+<div class="container-fluid g-0">
+    <div class="row g-0">
+
+        <!-- SIDEBAR DESKTOP -->
+        <nav class="col-lg-3 col-xl-2 d-none d-lg-block sidebar-sticky"
+             aria-label="Navegación del portafolio">
+            <div class="sidebar-content">
+
+                <!-- Header del sidebar -->
+                <div class="sidebar-header">
+                    <img src="https://2.bp.blogspot.com/-fW6FDwByrPM/V7k5kVhJXLI/AAAAAAAAACM/SIS4jcKY3QEnmQB6knbslffrCe5-jZ5ygCK4B/s1600/UPNFM%2BLogo%2B3.png"
+                         alt="UPNFM" class="sidebar-logo">
+                    <h6>PORTAFOLIO DIDÁCTICO</h6>
+                    <div style="width:40px;height:2px;background:linear-gradient(90deg,#6d28d9,#a855f7);margin:10px auto 0;border-radius:2px;"></div>
+                </div>
+
+                <!-- Links de navegación -->
+                <ul class="nav flex-column sidebar-nav" data-nav-render></ul>
+
+                <!-- Pie del sidebar -->
+                <div class="sidebar-footer" style="padding:16px 18px;border-top:1px solid rgba(255,255,255,0.08);margin-top:auto;">
+                    <p style="font-size:0.7rem;color:rgba(255,255,255,0.35);letter-spacing:0.5px;margin:0;text-align:center;font-family:'Montserrat',sans-serif;font-weight:600;">
+                        UPNFM &mdash; 2026
+                    </p>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="col-lg-9 col-xl-10 ms-sm-auto main-content" id="main-region">
+
+            <div id="contenido-principal"></div>
+
+            <!-- Footer del contenido -->
+            <footer class="footer-content py-4" style="position:relative;z-index:1;">
+                <div class="container-fluid px-4 text-center">
+                    <p class="mb-1" style="font-size:0.85rem;">&copy; 2026 Plantilla de Portafolio Académico Interactivo</p>
+                    <p class="mb-0" style="font-size:0.82rem;opacity:0.65;">Demo anonimizada &mdash; Desarrollada en HTML5, CSS3 y JavaScript Vanilla</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="particles.js"></script>
+<script src="portafolio-data.js"></script>
+<script src="portafolio-app.js"></script>
+
+</body>
+</html>
